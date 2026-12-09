@@ -1,0 +1,12 @@
+//(a OR (NOT b)) NAND ((NOT a) OR b)
+CHIP Xor{
+    IN a,b;
+    OUT out;
+
+    PARTS:
+    Not(in=a, out=nota);
+    Not(in=b, out=notb);
+    Or(a=a, b=notb, out=orOut1);
+    Or(a=nota, b=b, out=orOut2);
+    Nand(a=orOut1, b=orOut2, out=out);
+}
