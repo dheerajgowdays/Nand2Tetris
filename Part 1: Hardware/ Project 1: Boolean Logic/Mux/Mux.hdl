@@ -1,0 +1,11 @@
+//((NOT sel) AND a) OR (sel AND b)
+CHIP Mux{
+    IN a,b,sel;
+    OUT out;
+
+    PARTS:
+    Not(in=sel, out=selOut);
+    And(a=selOut, b=a, out=andOut);
+    And(a=sel, b=b, out=andOut1);
+    Or(a=andOut, b=andOut1, out=out);
+}

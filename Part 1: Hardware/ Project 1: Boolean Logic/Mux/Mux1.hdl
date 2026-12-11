@@ -1,0 +1,11 @@
+// ((sel OR (NOT a)) NAND (sel NAND b))
+CHIP Mux{
+    IN a,b,sel;
+    OUT out;
+
+    PARTS:
+    Not(in=a, out=nota);
+    Or(a=sel, b=nota, out=orOut);
+    Nand(a=sel, b=b, out=nandOut);
+    Nand(a=orOut, b=nandOut, out=out);
+}
