@@ -1,0 +1,90 @@
+/**
+ * 16-bit multiplexor: 
+ * for i = 0, ..., 15:
+ * if (sel == 0) out[i] = a[i], else out[i] = b[i]
+ */
+CHIP Mux16 {
+    IN a[16], b[16], sel;
+    OUT out[16];
+
+    PARTS:
+    Not(in=sel, out=notsel);
+    And(a=a[0], b=notsel, out=andout);
+    And(a=b[0], b=sel[0], out=andout1);
+    Or(a=andout, b=andout1, out=out[0]);
+
+    Not(in=sel, out=notsel1);
+    And(a=a[1], b=notsel1, out=andout2);
+    And(a=b[1], b=sel, out=andout3);
+    Or(a=andout2, b=andout3, out=out[1]);
+
+    Not(in=sel, out=notsel2);
+    And(a=a[2], b=notsel2, out=andout4);
+    And(a=b[2], b=sel, out=andout5);
+    Or(a=andout4, b=andout5, out=out[2]);
+
+    Not(in=sel, out=notsel3);
+    And(a=a[3], b=notsel3, out=andout6);
+    And(a=b[3], b=sel, out=andout7);
+    Or(a=andout6, b=andout7, out=out[3]);
+
+    Not(in=sel, out=notsel4);
+    And(a=a[4], b=notsel4, out=andout8);
+    And(a=b[4], b=sel, out=andout9);
+    Or(a=andout8, b=andout9, out=out[4]);
+     
+    Not(in=sel, out=notsel5);
+    And(a=a[5], b=notsel5, out=andout10);
+    And(a=b[5], b=sel, out=andout11);
+    Or(a=andout10, b=andout11, out=out[5]);
+
+    Not(in=sel, out=notsel6);
+    And(a=a[6], b=notsel6, out=andout12);
+    And(a=b[6], b=sel, out=andout13);
+    Or(a=andout12, b=andout13, out=out[6]);
+
+    Not(in=sel, out=notsel7);
+    And(a=a[7], b=notsel7, out=andout14);
+    And(a=b[7], b=sel, out=andout15);
+    Or(a=andout14, b=andout15, out=out[7]);
+
+    Not(in=sel, out=notsel8);
+    And(a=a[8], b=notsel8, out=andout16);
+    And(a=b[8], b=sel, out=andout17);
+    Or(a=andout16, b=andout17, out=out[8]);
+
+    Not(in=sel, out=notsel9);
+    And(a=a[9], b=notsel9, out=andout18);
+    And(a=b[9], b=sel, out=andout19);
+    Or(a=andout18, b=andout19, out=out[9]);
+
+    Not(in=sel, out=notsel10);
+    And(a=a[10], b=notsel10, out=andout20);
+    And(a=b[10], b=sel, out=andout21);
+    Or(a=andout20, b=andout21, out=out[10]);
+
+    Not(in=sel, out=notsel11);
+    And(a=a[11], b=notsel11, out=andout22);
+    And(a=b[11], b=sel, out=andout23);
+    Or(a=andout22, b=andout23, out=out[11]);
+
+    Not(in=sel, out=notsel12);
+    And(a=a[12], b=notsel12, out=andout24);
+    And(a=b[12], b=sel, out=andout25);
+    Or(a=andout24, b=andout25, out=out[12]);
+
+    Not(in=sel, out=notsel13);
+    And(a=a[13], b=notsel, out=andout26);
+    And(a=b[13], b=sel, out=andout27);
+    Or(a=andout26, b=andout27, out=out[13]);
+
+    Not(in=sel, out=notsel14);
+    And(a=a[14], b=notsel14, out=andout28);
+    And(a=b[14], b=sel, out=andout29);
+    Or(a=andout28, b=andout29, out=out[14]);
+
+    Not(in=sel, out=notsel15);
+    And(a=a[15], b=notsel15, out=andout30);
+    And(a=b[15], b=sel, out=andout31);
+    Or(a=andout30, b=andout31, out=out[15]);
+}
